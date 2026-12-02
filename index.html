@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><b>MindBloom 🌱</b></title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #fdfbfb, #ebedee);
+        }
+
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        button:hover {
+            background: #2980b9;
+            box-shadow: 0 0 15px #3498db;
+        }
+
+        /* LOGIN PAGE */
+        #loginPage {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        #loginPage {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    /* Background Image */
+    background-image: url("pexels-aju-bee-325140257-28148337.jpg"); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    /* Dark overlay for text visibility */
+    background-color: rgba(0, 0, 0, 0.5);
+    background-blend-mode: overlay;
+
+    color: white;
+}
+
+        #loginPage h2 {
+            font-size: 35px;
+        }
+
+        #loginPage input {
+            border-radius: 20px;
+            border: none;
+            outline: none;
+            width: 200px;
+            text-align: center;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background: linear-gradient(to right, #2c3e50, #4ca1af);
+            flex-wrap: wrap;
+            padding: 10px 0;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            margin: 5px;
+            background: #3498db;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background: #ff4081;
+            transform: scale(1.1);
+        }
+
+        /* Sections */
+        section {
+            padding: 40px 20px;
+            text-align: center;
+            transition: 0.5s;
+        }
+
+        section:hover {
+            transform: scale(1.01);
+        }
+
+        /* Section Colors */
+        #bmi { background: linear-gradient(to right, #ffe0b2, #ffcc80); }
+        #tips { background: linear-gradient(to right, #c8e6c9, #a5d6a7); }
+        #mobile { background: linear-gradient(to right, #ffccbc, #ffab91); }
+        #stress { background: linear-gradient(to right, #bbdefb, #90caf9); }
+        #mood { background: linear-gradient(to right, #f3e5f5, #ce93d8); }
+        #about { background: linear-gradient(to right, #fff9c4, #fff176); }
+        #emergency { background: linear-gradient(to right, #ffebee, #ef9a9a); }
+
+        /* Headings */
+        h2 {
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            color: #2c3e50;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Cards */
+        .card {
+            display: inline-block;
+            padding: 15px;
+            margin: 10px;
+            border-radius: 15px;
+            background: #f2f2f2;
+            width: 250px;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .dietCard {
+            background: #ffe0b2;
+            border-radius: 15px;
+            padding: 15px;
+        }
+
+        .card:hover, .dietCard:hover {
+            transform: scale(1.05);
+            background: #e3f2fd;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(to right, #2c3e50, #000000);
+            color: white;
+        }
+        .center-list {
+    list-style-position: inside;   /* bullets come nicely aligned */
+    text-align: center;            /* center the text */
+    margin-top: 15px;
+    padding: 0;
+}
+
+.center-list li {
+    margin: 8px 0;
+}
+    </style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+    <h2 style="text-align:center;">Login / Register</h2>
+    <div style="text-align:center;">
+        <input type="text" id="username" placeholder="Enter Name">
+        <input type="password" id="password" placeholder="Enter Password">
+        <br>
+        <button onclick="login()">Enter Website</button>
+    </div>
+</div>
+
+<!-- MAIN WEBSITE -->
+<div id="mainSite" style="display:none;">
+
+    <!-- Header & Navbar -->
+    <section>
+        <h1><b>MindBloom 🌱</b></h1>
+        <p>Welcome, <span id="userDisplay"></span>!</p>
+
+        <div class="navbar">
+            <a href="#bmi">BMI</a>
+            <a href="#tips">Health & Study Tips</a>
+            <a href="#mobile">Mobile Addiction</a>
+            <a href="#stress">Stress</a>
+            <a href="#mood">Mood Checker</a>
+            <a href="#about">About</a>
+            <a href="#emergency">Emergency</a>
+        </div>
+    </section>
+
+    <!-- BMI CALCULATOR -->
+    <section id="bmi">
+        <h2>BMI Calculator</h2>
+        <ul class="center-list">
+        <input type="number" id="height" placeholder="Height (cm)">
+        <input type="number" id="weight" placeholder="Weight (kg)">
+        <br>
+        <button onclick="calculateBMI()">Calculate BMI</button>
+        <p id="bmiResult"></p>
+    </section>
+</u1>
+
+    <!-- HEALTH & STUDY TIPS -->
+    <section id="tips">
+        <h2>Your Advice</h2>
+        <div id="output"></div>
+        <br>
+        <button onclick="setStudyReminder()">Set Study Reminder</button>
+    </section>
+
+    <!-- MOBILE ADDICTION -->
+    <section id="mobile">
+        <h2>Mobile Addiction Awareness</h2>
+        <ul class="center-list">
+            <li>Use phone only after study goals</li>
+            <li>Limit social media to 30 mins/day</li>
+            <li>Take breaks without phone every hour</li>
+        </ul>
+    </section>
+
+    <!-- STRESS MANAGEMENT -->
+    <section id="stress">
+        <h2>Stress Management Tips</h2>
+        <ul class="center-list">
+            <li>Practice deep breathing daily</li>
+            <li>Short walks or exercise</li>
+            <li>Listen to music or hobbies</li>
+            <li>Sleep 7-8 hours</li>
+        </ul>
+    </section>
+
+    <!-- MOOD CHECKER -->
+    <section id="mood">
+        <h2>🌈 How are you feeling today?</h2>
+        <input type="text" id="moodInput" placeholder="Enter your mood (stressed, tired, lazy, motivated, depressed)">
+        <br>
+        <button onclick="checkMood()">Get Advice</button>
+        <p id="moodOutput"></p>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <h2>About</h2>
+        <p>
+            This website helps students manage their health, BMI, diet, productivity, mobile usage, stress,
+            and provides personalized advice based on their current mood.
+        </p>
+    </section>
+
+    <!-- EMERGENCY -->
+    <section id="emergency">
+        <h2>Emergency Contacts</h2>
+        <p>Ambulance: 102 | Police: 100 | Fire: 101</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        &copy; 2026 MindBloom By Ramya Gollakoti
+    </footer>
+
+</div>
+
+<script>
+function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if(user && pass) {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("mainSite").style.display = "block";
+        document.getElementById("userDisplay").innerText = user;
+    } else {
+        alert("Please enter username and password");
+    }
+}
+
+function calculateBMI() {
+    let h = document.getElementById("height").value / 100;
+    let w = document.getElementById("weight").value;
+    let output = document.getElementById("output");
+    output.innerHTML = "";
+
+    if(!h || !w) {
+        alert("Enter height and weight");
+        return;
+    }
+
+    let bmi = (w / (h*h)).toFixed(2);
+    let status = "";
+
+    if(bmi < 18.5) {
+        status = "Underweight";
+        output.innerHTML += `
+            <div class="dietCard">
+                <h3>Diet & Steps</h3>
+                Eat protein-rich foods, nuts, dairy.<br>
+                Exercise moderately.
+            </div>
+        `;
+    } else if(bmi < 25) {
+        status = "Normal";
+        let tips = [
+            "Drink 8 glasses of water",
+            "Exercise 30 mins",
+            "Balanced diet",
+            "Sleep 7-8 hours",
+            "Take short study breaks"
+        ];
+        tips.forEach(t => {
+            output.innerHTML += `<div class="card">${t}</div>`;
+        });
+    } else {
+        status = "Overweight";
+        output.innerHTML += `
+            <div class="dietCard">
+                <h3>Diet & Steps</h3>
+                Eat low-calorie, high-fiber foods.<br>
+                Reduce sugar, exercise regularly.
+            </div>
+        `;
+    }
+
+    document.getElementById("bmiResult").innerText = `BMI: ${bmi} (${status})`;
+}
+
+
+function setStudyReminder() {
+        alert("Time to study! Put your phone aside and focus.");
+    }
+
+    // MOOD CHECKER
+    function checkMood() {
+        let mood = document.getElementById("moodInput").value.toLowerCase();
+        let output = document.getElementById("moodOutput");
+        output.innerHTML = "";
+
+        if(!mood) {
+            alert("Please enter your mood");
+            return;
+        }
+
+        if(mood === "stressed") {
+            output.innerText = 
+                "I know things feel overwhelming right now. " +
+                "Take a deep breath and pause for a moment. " +
+                "Break your tasks into small steps, and tackle them one by one. " +
+                "You are capable, and this stress will pass!";
+        } 
+        else if(mood === "tired") {
+            output.innerText = 
+                "Feeling tired is natural. " +
+                "Take a short rest or a quick nap. " +
+                "Drink some water, stretch a little, and recharge your energy. " +
+                "Tomorrow you’ll feel more productive!";
+        } 
+        else if(mood === "lazy") {
+            output.innerText = 
+                "Everyone feels lazy sometimes. " +
+                "Start with one tiny task for 5 minutes. " +
+                "Once you begin, momentum will build. " +
+                "You’ll surprise yourself with what you can accomplish!";
+        } 
+        else if(mood === "motivated") {
+            output.innerText = 
+                "Fantastic! You’re feeling motivated. " +
+                "Focus this energy on your goals, plan your tasks wisely, " +
+                "and make today productive. Remember to take small breaks too!";
+        }
+        else if(mood === "depressed") {
+            output.innerText = 
+                "I’m really sorry you’re feeling down. " +
+                "Remember, it’s okay to feel this way sometimes. " +
+                "Talk to someone you trust, take small steps each day, " +
+                "and focus on simple self-care like resting, eating, or a short walk. " +
+                "You are not alone, and brighter days will come!";
+        }
+        else if(mood === "happy") {
+    output.innerText =
+        "Yay! You’re feeling happy today!  " +
+        "Enjoy this wonderful mood and spread positivity around you. " +
+        "Use this energy to achieve your goals, help others, or try something new. " +
+        "Happiness is contagious — keep shining!";
+}
+else if(mood === "sad") {
+    output.innerText =
+        "I’m sorry you’re feeling sad.  " +
+        "It’s okay to feel this way sometimes. Take a deep breath, " +
+        "talk to someone you trust, or do a small activity you enjoy. " +
+        "Remember, this feeling will pass and brighter moments are ahead!";
+}
+        else {
+            output.innerText = 
+                "Thank you for sharing your mood. " +
+                "Remember to balance rest, study, and self-care. " +
+                "Every day is a new opportunity!"; 
+        }
+    }
+
+</script>
+
+</body>
+</html>
